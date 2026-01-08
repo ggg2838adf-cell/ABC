@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, #1a1a2e, #16213e);
+            color: white;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container {
+            z-index: 10;
+        }
+        h1 {
+            font-size: 3.5rem;
+            text-shadow: 0 0 20px #ff007f;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background: #ff007f;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.5);
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Happy Birthday! 🎂</h1>
+        <p>Wishing you a day full of joy and magic.</p>
+        <button onclick="celebrate()">Click for Magic!</button>
+    </div>
+
+    <script>
+        function celebrate() {
+            // Firecrackers/Confetti Effect
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff007f', '#ffffff', '#ffbd00']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#00d4ff', '#ffffff', '#b1ff00']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            // Flower Burst Effect
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                shapes: ['circle'], // Simulating petals
+                colors: ['#ff69b4', '#ff1493', '#fff0f5']
+            });
+        }
+        
+        // Auto-run a small burst on load
+        window.onload = () => {
+            setTimeout(celebrate, 500);
+        };
+    </script>
+</body>
+</html>
+
